@@ -18,7 +18,7 @@
 | `dev-developer` | 编码执行 |
 | `dev-tester` | 独立验收 |
 
-工具面与角色 Skill 均从原角色包复制；Skill 共 35 个（one 2 + pm 10 + cto 10 + dev 13）。
+工具面与角色 Skill 均从原角色包复制；Skill 共 39 个（one 2 + pm 10 + cto 13 + dev 14）。
 
 ## 会话与权限
 

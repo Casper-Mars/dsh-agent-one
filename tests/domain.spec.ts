@@ -18,7 +18,8 @@ describe('dsh-agent-one', () => {
   })
 
   it('one 声明 2 个 Skill，且目录存在', () => {
-    expect(ONE_DOMAIN.skills).toHaveLength(3)
+    expect(ONE_DOMAIN.skills).toHaveLength(2)
+    expect(ONE_DOMAIN.skills.map(skill => skill.name)).not.toContain('maintainer')
     for (const skill of ONE_DOMAIN.skills) {
       expect(existsSync(path.join(skill.dir, 'SKILL.md'))).toBe(true)
     }
@@ -98,5 +99,24 @@ describe('工具面 preset 化', () => {
     const names = one.plugins.map((item: any) => item.name)
     expect(names).toContain('dsh-echuan/tools/leader')
     expect(names).toContain('dsh-agent-base/tools/task-leader')
+  })
+})
+
+describe('maintainer 归属 CTO', () => {
+  it('one 不再注册 maintainer，目录已删除', () => {
+    expect(ONE_DOMAIN.skills.map(skill => skill.name)).not.toContain('maintainer')
+    expect(existsSync(path.join(root, 'skills/maintainer'))).toBe(false)
+  })
+
+  it('one 的维护类任务交给 cto 子智能体，不自己分诊', () => {
+    expect(ONE_PERSONA).toContain('交 `cto` 子智能体')
+    expect(ONE_PERSONA).not.toContain('先按 `maintainer` skill 分诊')
+  })
+})
+
+describe('dispatch 卡不带预算', () => {
+  it('dev-dispatch-contract 不含 budget / 预算字段', () => {
+    const text = readFileSync(path.join(root, 'skills/dev-dispatch-contract/SKILL.md'), 'utf8')
+    expect(text).not.toMatch(/\bbudget\b|预算/)
   })
 })
