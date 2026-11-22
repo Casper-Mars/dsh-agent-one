@@ -89,3 +89,14 @@ describe('persona 渲染安全', () => {
     expect(DESIGNER_PERSONA).not.toContain('{{')
   })
 })
+
+describe('工具面 preset 化', () => {
+  it('one 挂 echuan leader + core task-leader', () => {
+    const doc = parse(readFileSync(path.join(root, 'cordis.patch.yml'), 'utf8'))
+    const inserts = doc[0].insert as Array<{ id: string; config?: any }>
+    const one = inserts.find(item => item.id === 'preset-one')!.config
+    const names = one.plugins.map((item: any) => item.name)
+    expect(names).toContain('dsh-echuan/tools/leader')
+    expect(names).toContain('dsh-agent-base/tools/task-leader')
+  })
+})

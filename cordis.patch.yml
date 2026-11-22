@@ -20,6 +20,10 @@
         plugins:
           - id: one-assets
             name: dsh-agent-one/assets
+          - id: echuan-tools
+            name: dsh-echuan/tools/leader
+          - id: task-tools
+            name: dsh-agent-base/tools/task-leader
           - id: tool-fs
             name: "@deepseek-ai/dsh-tool-fs"
           - id: tool-bash
