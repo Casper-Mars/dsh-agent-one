@@ -97,7 +97,7 @@ describe('工具面 preset 化', () => {
     const inserts = doc[0].insert as Array<{ id: string; config?: any }>
     const one = inserts.find(item => item.id === 'preset-one')!.config
     const names = one.plugins.map((item: any) => item.name)
-    expect(names).toContain('dsh-echuan/tools/leader')
+    expect(names).toContain('@casper-mars/dsh-echuan/tools/leader')
     expect(names).toContain('dsh-agent-base/tools/task-leader')
   })
 })

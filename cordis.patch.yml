@@ -21,7 +21,7 @@
           - id: one-assets
             name: dsh-agent-one/assets
           - id: echuan-tools
-            name: dsh-echuan/tools/leader
+            name: '@casper-mars/dsh-echuan/tools/leader'
           - id: task-tools
             name: dsh-agent-base/tools/task-leader
           - id: tool-fs
